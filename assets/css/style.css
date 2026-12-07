@@ -304,6 +304,24 @@ button, input, select, textarea { font: inherit; }
   .hero__grid { grid-template-columns: 1fr; }
   .flower { max-width: 500px; }
 }
+/* No computador, a primeira tela mostra o topo INTEIRO, sem nada cortado embaixo:
+   o topo ocupa exatamente a altura da tela e textos/flor diminuem em telas mais baixas. */
+@media (min-width: 901px) {
+  .hero {
+    min-height: 100vh; min-height: 100svh; display: flex; align-items: center;
+    padding: calc(var(--header) + min(3vh, 28px)) 0 min(4vh, 40px);
+  }
+  .hero__title { margin: min(.6vh, 6px) 0 min(2.2vh, 22px); }
+  .hero__line { font-size: min(clamp(1.5rem, .9rem + 2.6vw, 2.7rem), 4.6vh); }
+  .hero__script { font-size: min(clamp(3.2rem, 1.6rem + 6.4vw, 6.4rem), 10.4vh); }
+  .hero__script--big { font-size: min(clamp(3.8rem, 1.8rem + 8vw, 8rem), 12.6vh); }
+  .hero__lead { font-size: min(clamp(1.08rem, 1rem + .4vw, 1.25rem), 2.6vh); }
+  .hero__actions { margin: min(2.6vh, 26px) 0; }
+  .hero .eyebrow { margin-bottom: min(1.4vh, 14px); }
+  .hero .chips li { font-size: min(.95rem, 2vh); padding: min(9px, 1.05vh) 13px; }
+  .flower { max-width: min(620px, calc(100svh - var(--header) - 70px)); }
+  .hero + .laco { margin-top: 0; }
+}
 
 /* ---------- Laço "somos": duas fitas de cetim em onda ---------- */
 .sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
