@@ -148,11 +148,26 @@
     });
   }
 
-  /* ---------- Pétalas do topo trocando de foto, uma de cada vez, no sentido do relógio ---------- */
+  /* ---------- Pétalas do topo: foto inteira + troca de fotos, uma de cada vez, no sentido do relógio ---------- */
+  // Tamanho máximo da foto para caber INTEIRA na pétala (cantos arredondados de 57%), sem cortar ninguém.
+  // A foto tem cantos arredondados (RO, em fração da pétala), o que deixa ela um pouco maior sem bater na curva.
+  const R = 0.57, RO = 0.065, E = R - 0.5 - RO, RR = R - RO + 0.004;
+  const encaixar = foto => {
+    const k = (foto.naturalHeight / foto.naturalWidth) || (foto.height / foto.width) || 0.75;
+    const A = 1 + k * k, B = 2 * E * (1 + k), C = 2 * E * E - RR * RR;
+    let a = (-B + Math.sqrt(B * B - 4 * A * C)) / (2 * A);      // meia largura (fração da pétala)
+    a = Math.min(a, 0.5, 0.5 / k);
+    foto.style.setProperty("--w", (a * 200).toFixed(2) + "%");
+    foto.style.setProperty("--h", (a * k * 200).toFixed(2) + "%");
+  };
   const petalas = ["tl", "tr", "br", "bl"].map(k => $(".petal--" + k)).filter(Boolean);
+  petalas.forEach(f => {
+    const foto = $(".petal__foto", f);
+    if (foto.complete) encaixar(foto); else foto.addEventListener("load", () => encaixar(foto), { once: true });
+  });
   if (petalas.length && !reduce) {
     petalas.forEach(f => {
-      f._fotos = [$("img", f).getAttribute("src"), ...f.dataset.fotos.split(" ").map(n => `assets/img/petalas/rosas-${n}.webp`)];
+      f._fotos = [$(".petal__foto", f).getAttribute("src"), ...f.dataset.fotos.split(" ").map(n => `assets/img/thumbs/rosas-${n}.webp`)];
       f._i = 0;
     });
     let vez = 0, visivel = true, ocupado = false;
@@ -161,17 +176,20 @@
       ocupado = true;
       const f = petalas[vez % petalas.length]; vez++;
       f._i = (f._i + 1) % f._fotos.length;
-      const atual = $("img:not(.is-off)", f);
-      let nova = [...f.querySelectorAll("img")].find(i => i !== atual);
       const src = f._fotos[f._i];
       const pre = new Image(); pre.src = src;
       try { await pre.decode(); } catch { ocupado = false; return; }
+      const atual = $(".petal__slide:not(.is-off)", f);
+      let nova = [...f.querySelectorAll(".petal__slide")].find(el => el !== atual);
       if (!nova) {
-        nova = document.createElement("img");
-        nova.alt = ""; nova.width = 720; nova.height = 720; nova.className = "is-off";
-        nova.src = src; f.appendChild(nova);
-        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-      } else nova.src = src;
+        nova = document.createElement("div"); nova.className = "petal__slide is-off";
+        nova.innerHTML = '<img class="petal__fundo" alt=""><img class="petal__foto" alt="">';
+        f.appendChild(nova);
+      }
+      const [fundo, foto] = nova.querySelectorAll("img");
+      [fundo, foto].forEach(im => { im.width = pre.naturalWidth; im.height = pre.naturalHeight; im.src = src; });
+      encaixar(foto);
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
       nova.classList.remove("is-off"); atual.classList.add("is-off");
       ocupado = false;
     };
