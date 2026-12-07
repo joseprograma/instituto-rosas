@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instituto Rosas | Sozinhas somos pétalas, unidas somos rosas</title>
+  <meta name="description" content="Instituto Rosas: rede de solidariedade que une mulheres da zona rural de São Luís, com acolhimento, suporte e oportunidades de crescimento. Inspirado na trajetória de Fran Almeida, nossa fundadora.">
+  <meta name="theme-color" content="#99286d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Instituto Rosas | Sozinhas somos pétalas, unidas somos rosas">
+  <meta property="og:description" content="Rede de solidariedade que une mulheres da zona rural de São Luís. Conheça, participe e apoie.">
+  <meta property="og:image" content="https://instituto-rosas.vercel.app/assets/img/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://instituto-rosas.vercel.app/assets/img/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Instituto Rosas: sozinhas somos pétalas, unidas somos rosas">
+  <meta property="og:site_name" content="Instituto Rosas">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://instituto-rosas.vercel.app/">
+  <link rel="canonical" href="https://instituto-rosas.vercel.app/">
+
+  <script>
+    document.documentElement.classList.add("js");
+    /* O site sempre abre no início, mesmo com link do tipo #contato ou ao recarregar */
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    addEventListener("load", function () { scrollTo(0, 0); });
+    addEventListener("pageshow", function (e) { if (e.persisted) scrollTo(0, 0); });
+  </script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" href="assets/fonts/elegance-signature-serif.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&family=Saira+Condensed:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "Instituto Rosas",
+    "alternateName": "Instituto Maranhense de Mulheres da Zona Rural",
+    "slogan": "Sozinhas somos pétalas, unidas somos rosas",
+    "logo": "https://instituto-rosas.vercel.app/assets/img/logo.png",
+    "telephone": "+55-98-98202-1697",
+    "sameAs": ["https://www.instagram.com/rosasinstituto/"],
+    "founder": { "@type": "Person", "name": "Fran Almeida" },
+    "areaServed": "Zona rural de São Luís, Maranhão"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============ CABEÇALHO ============ -->
+  <header class="header" id="topo">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" data-top aria-label="Início: Instituto Rosas">
+        <img src="assets/img/coracao.png" alt="" width="591" height="520" class="brand__heart">
+        <img src="assets/img/nome.png" alt="Instituto Rosas" width="792" height="305" class="brand__name">
+      </a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="menu" aria-label="Menu principal">
+        <a href="#quem-somos">Quem somos</a>
+        <a href="#fran">Fran Almeida</a>
+        <a href="#atuacao">O que fazemos</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#contato">Contato</a>
+        <a href="#doar" class="btn btn--rosa nav__cta">Apoie</a>
+      </nav>
+    </div>
+    <div class="progress" aria-hidden="true"><span></span></div>
+  </header>
+
+  <!-- Índice lateral (telas grandes) -->
+  <nav class="petals-nav" aria-label="Índice da página">
+    <a href="#inicio" data-top><span>Início</span></a>
+    <a href="#quem-somos"><span>Quem somos</span></a>
+    <a href="#fran"><span>Fran Almeida</span></a>
+    <a href="#atuacao"><span>O que fazemos</span></a>
+    <a href="#galeria"><span>Galeria</span></a>
+    <a href="#videos"><span>Vídeos</span></a>
+    <a href="#apoie"><span>Apoie</span></a>
+    <a href="#contato"><span>Contato</span></a>
+  </nav>
+
+  <main id="conteudo">
+
+    <!-- ============ TOPO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow">Instituto Maranhense de Mulheres da Zona Rural</p>
+          <h1 id="hero-title" class="hero__title">
+            <span class="hero__line">Sozinhas somos</span>
+            <span class="hero__script">pétalas</span>
+            <span class="hero__line">unidas somos</span>
+            <span class="hero__script hero__script--big">rosas</span>
+          </h1>
+          <p class="hero__lead">Somos uma rede de mulheres unidas pelo acolhimento e pela solidariedade. Juntas, transformamos vidas na zona rural de São Luís.</p>
+          <div class="hero__actions">
+            <a class="btn btn--vinho" href="#" data-whats="Olá! Quero fazer parte do Instituto Rosas." target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>
+              Quero fazer parte
+            </a>
+            <a class="btn btn--linha" href="#doar">Apoie o Instituto</a>
+          </div>
+          <ul class="chips" aria-label="Destaques">
+            <li>Mulheres da zona rural</li>
+            <li>São Luís · Maranhão</li>
+            <li>Em homenagem a Fran Almeida</li>
+          </ul>
+        </div>
+
+        <!-- Flor de fotos: cada foto é uma pétala; juntas formam a rosa -->
+        <div class="flower" data-parallax aria-label="Fotos de encontros e ações do Instituto Rosas" role="img">
+          <div class="flower__back" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="flower__petals">
+            <figure class="petal petal--tl" data-fotos="13 21 40 46 27" data-depth="14"><img src="assets/img/fotos/topo-1.webp" alt="" width="1200" height="900" fetchpriority="high"></figure>
+            <figure class="petal petal--tr" data-fotos="22 28 42 52 36" data-depth="22"><img src="assets/img/fotos/topo-3.webp" alt="" width="900" height="1200"></figure>
+            <figure class="petal petal--bl" data-fotos="04 41 10 06 35" data-depth="18"><img src="assets/img/fotos/topo-4.webp" alt="" width="1200" height="795"></figure>
+            <figure class="petal petal--br" data-fotos="09 23 44 19 05" data-depth="10"><img src="assets/img/fotos/topo-2.webp" alt="" width="1200" height="900"></figure>
+          </div>
+          <div class="seal" data-depth="30" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs><path id="seal-circle" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
+              <text><textPath href="#seal-circle">sozinhas somos pétalas • unidas somos rosas • </textPath></text>
+            </svg>
+            <img src="assets/img/coracao-claro.png" alt="" width="591" height="520">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAIXA "O QUE SOMOS" ============ -->
+    <!-- Duas fitas de cetim que se cruzam, como o laço de um buquê; as palavras correm pela curva -->
+    <div class="laco" aria-label="O que somos">
+      <ul class="sr-only">
+        <li>somos acolhimento</li><li>somos abraço quentinho</li><li>somos suporte</li><li>somos família</li>
+        <li>somos incentivo</li><li>somos conexão</li><li>somos empatia</li><li>somos mão amiga</li>
+        <li>somos voluntariado</li><li>somos mulheres</li><li>somos Rosas</li>
+      </ul>
+      <svg class="laco__svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="laco-cetim-a" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#7a2057"/><stop offset=".3" stop-color="#99286d"/>
+            <stop offset=".5" stop-color="#e34d9c"/><stop offset=".72" stop-color="#99286d"/>
+            <stop offset="1" stop-color="#6f53a3"/>
+          </linearGradient>
+          <linearGradient id="laco-cetim-b" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#b4a2ce"/><stop offset=".45" stop-color="#e9bfd1"/>
+            <stop offset="1" stop-color="#b4a2ce"/>
+          </linearGradient>
+          <path id="laco-fita-a" d=""/>
+          <path id="laco-fita-b" d=""/>
+        </defs>
+        <use href="#laco-fita-b" class="laco__fita laco__fita--b"/>
+        <text class="laco__txt laco__txt--b" data-frase="sozinhas somos pétalas • unidas somos rosas • "><textPath href="#laco-fita-b"></textPath></text>
+        <use href="#laco-fita-a" class="laco__fita laco__fita--a"/>
+        <use href="#laco-fita-a" class="laco__brilho"/>
+        <text class="laco__txt laco__txt--a" data-frase="somos acolhimento • somos abraço quentinho • somos suporte • somos família • somos incentivo • somos conexão • somos empatia • somos mão amiga • somos voluntariado • somos mulheres • somos Rosas • "><textPath href="#laco-fita-a"></textPath></text>
+      </svg>
+    </div>
+
+    <!-- ============ QUEM SOMOS ============ -->
+    <section class="section about" id="quem-somos" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__text grow">
+          <p class="eyebrow">Quem somos</p>
+          <h2 id="about-title" class="title">Um propósito nobre e <em>transformador</em></h2>
+          <p class="lead">O Instituto Rosas nasceu para unir mulheres da zona rural em uma rede de solidariedade capaz de mudar vidas.</p>
+          <p>Inspirado pela trajetória de Fran Almeida, sua fundadora, o Instituto é uma homenagem à sua força, amor e dedicação ao acolhimento de pessoas em situação de vulnerabilidade social.</p>
+          <p>Fran acreditava que a união era o alicerce para construir um futuro melhor. Hoje, a missão é dar continuidade ao seu legado, promovendo acolhimento, suporte e transformação por meio da força do coletivo feminino.</p>
+          <blockquote class="about__quote">O Instituto Rosas não é apenas um espaço de ajuda; é um símbolo de esperança, amor e união, onde cada gesto de solidariedade floresce em novas oportunidades para quem mais precisa.</blockquote>
+        </div>
+
+        <div class="about__side grow">
+          <div class="accordion">
+            <details open>
+              <summary>Quem somos?</summary>
+              <p>O Instituto Rosas nasceu para unir mulheres da zona rural em uma grande rede de solidariedade. Inspirado na história de Fran Almeida, nossa missão é acolher, apoiar e transformar vidas com empatia e amor.</p>
+            </details>
+            <details>
+              <summary>Por que existimos?</summary>
+              <p>Fran via de perto as dificuldades das mulheres da zona rural de São Luís e sonhava com um futuro melhor para elas. Hoje, seguimos seu legado, mostrando que ninguém está sozinha e que juntas somos mais fortes!</p>
+            </details>
+            <details>
+              <summary>O que fazemos?</summary>
+              <ul>
+                <li>Oferecemos acolhimento e suporte para mulheres em situação de vulnerabilidade.</li>
+                <li>Criamos oportunidades de crescimento e empoderamento.</li>
+                <li>Fortalecemos laços de amizade e apoio.</li>
+              </ul>
+            </details>
+            <details>
+              <summary>Como você pode ajudar?</summary>
+              <ul>
+                <li>Seja voluntária e faça parte dessa corrente do bem.</li>
+                <li>Doe e ajude a manter nossos projetos ativos.</li>
+                <li>Compartilhe nossa mensagem e ajude mais mulheres a encontrarem apoio.</li>
+              </ul>
+            </details>
+          </div>
+
+          <div class="essence">
+            <p class="essence__label">Nossa personalidade</p>
+            <ul class="essence__list">
+              <li>Forte</li><li>Amorosa</li><li>Autêntica</li><li>Empreendedora</li><li>Acolhedora</li><li>Livre</li>
+            </ul>
+          </div>
+          <p class="source">Fonte: folder institucional e apresentação da marca do Instituto Rosas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FRAN ALMEIDA ============ -->
+    <section class="section fran" id="fran" aria-labelledby="fran-title">
+      <div class="container fran__grid">
+        <figure class="fran__photo grow">
+          <img src="assets/img/fotos/fran.webp" alt="Fran Almeida, fundadora do Instituto Rosas" width="495" height="900" loading="lazy">
+          <figcaption>Em homenagem a Fran Almeida</figcaption>
+        </figure>
+        <div class="fran__text grow">
+          <p class="eyebrow eyebrow--claro">Nossa fundadora</p>
+          <h2 id="fran-title" class="title title--claro">Fran Almeida</h2>
+          <p class="fran__big">Fran sempre dizia que as mulheres da zona rural de São Luís estavam desamparadas pela distância e falta de apoio.</p>
+          <p>Mas ela mostrou que ninguém está sozinha! O Instituto Rosas nasceu para ser essa rede de força e acolhimento.</p>
+          <p>Suas ações, marcadas por empatia e generosidade, são a essência que move o Instituto Rosas.</p>
+          <p class="fran__legacy">Seu legado de amor e empatia continua!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O QUE FAZEMOS ============ -->
+    <section class="section work" id="atuacao" aria-labelledby="work-title">
+      <div class="container">
+        <header class="section__head grow">
+          <p class="eyebrow">O que fazemos</p>
+          <h2 id="work-title" class="title">Acolher, apoiar e <em>florescer</em> juntas</h2>
+        </header>
+        <div class="cards">
+          <article class="card grow" data-tilt>
+            <div class="card__img fit"><img src="assets/img/fotos/acolhimento.webp" alt="Mulheres reunidas em um encontro do Instituto Rosas" width="1200" height="900" loading="lazy"></div>
+            <div class="card__body">
+              <span class="card__num">01</span>
+              <h3>Acolhimento e suporte</h3>
+              <p>Oferecemos acolhimento e suporte para mulheres em situação de vulnerabilidade.</p>
+            </div>
+          </article>
+          <article class="card grow" data-tilt>
+            <div class="card__img fit"><img src="assets/img/fotos/oficina.webp" alt="Oficina de maquiagem com materiais sobre a mesa" width="900" height="1200" loading="lazy"></div>
+            <div class="card__body">
+              <span class="card__num">02</span>
+              <h3>Crescimento e empoderamento</h3>
+              <p>Criamos oportunidades de crescimento e empoderamento.</p>
+            </div>
+          </article>
+          <article class="card grow" data-tilt>
+            <div class="card__img fit"><img src="assets/img/fotos/lacos.webp" alt="Mulheres reunidas em frente a um arco de balões rosa" width="900" height="1200" loading="lazy"></div>
+            <div class="card__body">
+              <span class="card__num">03</span>
+              <h3>Laços de amizade e apoio</h3>
+              <p>Fortalecemos laços de amizade e apoio. Ninguém está sozinha: juntas somos mais fortes.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALERIA ============ -->
+    <section class="section gallery" id="galeria" aria-labelledby="gallery-title">
+      <div class="container">
+        <header class="section__head grow">
+          <p class="eyebrow">Galeria</p>
+          <h2 id="gallery-title" class="title">Nossos <em>momentos</em></h2>
+          <p class="section__intro">Encontros, oficinas, ações e confraternizações das Rosas.</p>
+        </header>
+        <div class="filters" role="group" aria-label="Filtrar fotos">
+          <button class="filter is-active" data-filter="all" aria-pressed="true">Todas</button>
+          <button class="filter" data-filter="encontros" aria-pressed="false">Encontros</button>
+          <button class="filter" data-filter="oficinas" aria-pressed="false">Oficinas</button>
+          <button class="filter" data-filter="acoes" aria-pressed="false">Ações</button>
+          <button class="filter" data-filter="festas" aria-pressed="false">Natal e entregas</button>
+        </div>
+        <div class="gallery__grid" id="gallery-grid"></div>
+        <div class="gallery__more">
+          <button class="btn btn--linha" id="gallery-more">Ver mais fotos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VÍDEOS ============ -->
+    <section class="section videos" id="videos" aria-labelledby="videos-title">
+      <div class="container">
+        <header class="section__head grow">
+          <p class="eyebrow eyebrow--claro">Vídeos</p>
+          <h2 id="videos-title" class="title title--claro">As Rosas em <em>movimento</em></h2>
+        </header>
+        <div class="videos__grid">
+          <figure class="video video--wide grow">
+            <video controls preload="none" playsinline poster="assets/video/video-01.webp" width="960" height="540">
+              <source src="assets/video/video-01.mp4" type="video/mp4">
+            </video>
+            <figcaption>Encontro com as Rosas</figcaption>
+          </figure>
+          <figure class="video grow">
+            <video controls preload="none" playsinline poster="assets/video/video-02.webp" width="464" height="832">
+              <source src="assets/video/video-02.mp4" type="video/mp4">
+            </video>
+            <figcaption>Aulão de dança</figcaption>
+          </figure>
+          <figure class="video grow">
+            <video controls preload="none" playsinline poster="assets/video/video-03.webp" width="540" height="960">
+              <source src="assets/video/video-03.mp4" type="video/mp4">
+            </video>
+            <figcaption>Palestra</figcaption>
+          </figure>
+          <figure class="video grow">
+            <video controls preload="none" playsinline poster="assets/video/video-04.webp" width="464" height="832">
+              <source src="assets/video/video-04.mp4" type="video/mp4">
+            </video>
+            <figcaption>Aulão de dança</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ APOIE ============ -->
+    <section class="section support" id="apoie" aria-labelledby="support-title">
+      <div class="container support__grid">
+        <div class="support__text grow">
+          <p class="eyebrow">Apoie</p>
+          <h2 id="support-title" class="title">Quer fazer parte dessa <em>corrente do bem?</em></h2>
+          <p class="lead">Doe, seja voluntária ou ajude divulgando nosso trabalho!</p>
+          <ul class="ways">
+            <li>
+              <span class="ways__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg></span>
+              <div><h3>Doe</h3><p>Ajude a manter nossos projetos ativos.</p></div>
+            </li>
+            <li>
+              <span class="ways__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 11V7a2 2 0 1 1 4 0v3m0 0V5a2 2 0 1 1 4 0v5m0-1a2 2 0 1 1 4 0v4a8 8 0 0 1-8 8h-1a7 7 0 0 1-6-3.4L2.6 14a1.8 1.8 0 0 1 3-2L7 14"/></svg></span>
+              <div><h3>Seja voluntária</h3><p>Faça parte dessa corrente do bem.</p></div>
+            </li>
+            <li>
+              <span class="ways__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></span>
+              <div><h3>Divulgue</h3><p>Compartilhe nossa mensagem e ajude mais mulheres a encontrarem apoio.</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="donate grow" id="doar" tabindex="-1">
+          <img src="assets/img/coracao-claro.png" alt="" width="591" height="520" class="donate__heart">
+          <p class="donate__kicker">Doe para o Instituto Rosas</p>
+          <h3 class="donate__title">Cada gesto de solidariedade floresce em novas oportunidades</h3>
+          <p>Para combinar a sua doação, fale com a gente pelo WhatsApp:</p>
+          <p class="donate__phone">(98) 98202-1697</p>
+          <div class="donate__actions">
+            <a class="btn btn--branco" href="#" data-whats="Olá! Quero fazer uma doação para o Instituto Rosas." target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.5 23.5l5.9-1.5A11.8 11.8 0 0 0 20.5 3.5zM12 21.4a9.7 9.7 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.7 9.7 0 1 1 12 21.4zm5.3-7.3c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3z"/></svg>
+              Quero doar
+            </a>
+            <button class="btn btn--linha-claro" data-copy="(98) 98202-1697">Copiar número</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRANSPARÊNCIA ============ -->
+    <section class="section transp" id="transparencia" aria-labelledby="transp-title">
+      <div class="container transp__box grow">
+        <div>
+          <p class="eyebrow">Transparência</p>
+          <h2 id="transp-title" class="title title--sm">Quer conhecer melhor o Instituto?</h2>
+          <p>Antes de doar ou ser voluntária, você pode pedir informações sobre o Instituto Rosas e as nossas ações. É só falar com a gente.</p>
+        </div>
+        <a class="btn btn--vinho" href="#" data-whats="Olá! Gostaria de receber informações sobre o Instituto Rosas." target="_blank" rel="noopener">Solicitar informações</a>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section contact" id="contato" aria-labelledby="contact-title">
+      <div class="container contact__grid">
+        <div class="contact__info grow">
+          <p class="eyebrow">Contato</p>
+          <h2 id="contact-title" class="title">Para entrar em contato com a gente é <em>fácil!</em></h2>
+          <p class="lead">Quer saber mais ou fazer parte dessa história? Fale com a gente!</p>
+          <ul class="contact__list">
+            <li>
+              <span class="contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.5 23.5l5.9-1.5A11.8 11.8 0 0 0 20.5 3.5zM12 21.4a9.7 9.7 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.7 9.7 0 1 1 12 21.4z"/></svg></span>
+              <div><small>WhatsApp</small><a href="#" data-whats="Olá! Vim pelo site do Instituto Rosas." target="_blank" rel="noopener">(98) 98202-1697</a></div>
+            </li>
+            <li>
+              <span class="contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></span>
+              <div><small>Instagram (direct)</small><a href="https://www.instagram.com/rosasinstituto/" target="_blank" rel="noopener">@rosasinstituto</a></div>
+            </li>
+            <li>
+              <span class="contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <div><small>Onde atuamos</small><span>Zona rural de São Luís · Maranhão</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="form grow" id="contact-form" novalidate>
+          <h3 class="form__title">Mande uma mensagem</h3>
+          <p class="form__hint">Ao enviar, abrimos o WhatsApp com a sua mensagem pronta.</p>
+          <label>Seu nome
+            <input name="nome" type="text" autocomplete="name" required>
+          </label>
+          <label>Assunto
+            <select name="assunto">
+              <option>Quero fazer parte</option>
+              <option>Quero ser voluntária</option>
+              <option>Quero doar</option>
+              <option>Parceria ou divulgação</option>
+              <option>Outro assunto</option>
+            </select>
+          </label>
+          <label>Mensagem
+            <textarea name="msg" rows="4" required></textarea>
+          </label>
+          <p class="form__err" hidden>Preencha seu nome e a mensagem.</p>
+          <button class="btn btn--vinho" type="submit">Enviar pelo WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#inicio" data-top class="footer__logo" aria-label="Voltar ao início">
+          <img src="assets/img/coracao-claro.png" alt="" width="591" height="520">
+          <img src="assets/img/nome-claro.png" alt="Instituto Rosas" width="792" height="305">
+        </a>
+        <p class="footer__slogan">Sozinhas somos pétalas, unidas somos rosas.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Links do rodapé">
+        <a href="#quem-somos">Quem somos</a>
+        <a href="#fran">Fran Almeida</a>
+        <a href="#atuacao">O que fazemos</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#apoie">Apoie</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="footer__contact">
+        <a href="#" data-whats="Olá! Vim pelo site do Instituto Rosas." target="_blank" rel="noopener">WhatsApp (98) 98202-1697</a>
+        <a href="https://www.instagram.com/rosasinstituto/" target="_blank" rel="noopener">Instagram @rosasinstituto</a>
+        <a href="#inicio" data-top>Voltar ao topo ↑</a>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span id="year">2026</span> <strong>Instituto Rosas</strong>. Todos os direitos reservados.</p>
+      <p><a href="politica-de-privacidade.html">Política de privacidade</a> · <a href="termos-de-uso.html">Termos de uso</a></p>
+    </div>
+  </footer>
+
+  <!-- Barra fixa no celular -->
+  <nav class="dock" aria-label="Atalhos">
+    <a href="#" data-whats="Olá! Vim pelo site do Instituto Rosas." target="_blank" rel="noopener">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.5 23.5l5.9-1.5A11.8 11.8 0 0 0 20.5 3.5zM12 21.4a9.7 9.7 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.7 9.7 0 1 1 12 21.4z"/></svg>WhatsApp</a>
+    <a href="#contato">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z"/></svg>Contato</a>
+    <a href="#doar" class="dock__main">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>Apoiar</a>
+  </nav>
+
+  <!-- WhatsApp flutuante (telas grandes) -->
+  <a class="float-whats" href="#" data-whats="Olá! Vim pelo site do Instituto Rosas." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.5 23.5l5.9-1.5A11.8 11.8 0 0 0 20.5 3.5zM12 21.4a9.7 9.7 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4A9.7 9.7 0 1 1 12 21.4zm5.3-7.3c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <!-- Foto ampliada -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <button class="lightbox__close" aria-label="Fechar">×</button>
+    <button class="lightbox__prev" aria-label="Foto anterior">‹</button>
+    <figure><img src="data:," alt=""><figcaption></figcaption></figure>
+    <button class="lightbox__next" aria-label="Próxima foto">›</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
