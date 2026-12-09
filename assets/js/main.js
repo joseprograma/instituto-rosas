@@ -6,6 +6,14 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const WHATS = "5598982021697"; // (98) 98202-1697 — número da apresentação da marca
 
+  // Fotos e vídeos enviados pela Área das Rosas (/admin). Se não houver ou der erro, o site segue normal.
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const extras = (location.protocol.startsWith("http")
+    ? fetch("/api/midia", { headers: { accept: "application/json" } }).then(r => (r.ok ? r.json() : { itens: [] }))
+    : Promise.resolve({ itens: [] })
+  ).then(d => (Array.isArray(d.itens) ? d.itens : [])).catch(() => []);
+  const tirados = extras.then(itens => new Set(itens.filter(i => i.tipo === "oculto" && i.ref).map(i => i.ref)));
+
   const yEl = $("#year"); if (yEl) yEl.textContent = new Date().getFullYear();
 
   /* ---------- Links do WhatsApp com mensagem pronta ---------- */
@@ -173,6 +181,10 @@
       f._fotos = [$(".petal__foto", f).getAttribute("src"), ...f.dataset.fotos.split(" ").map(n => `assets/img/thumbs/rosas-${n}.webp`)];
       f._i = 0;
     });
+    tirados.then(fora => petalas.forEach(f => {
+      if (!fora.size) return;
+      f._fotos = f._fotos.filter((s, k) => k === f._i || !fora.has((s.match(/rosas-\d+/) || [])[0]));
+    }));
     let vez = 0, visivel = true, ocupado = false;
     const trocar = async () => {
       if (!visivel || document.hidden || ocupado) return;
@@ -268,66 +280,10 @@
   }
 
   /* ---------- Galeria ---------- */
-  // [número, categoria, legenda, largura, altura] — o tamanho reserva o espaço antes da foto carregar
-  const photos = (
-    [["01","acoes","Encontro com as Rosas",560,420],
-    ["02","acoes","Ação com a faixa do Instituto Rosas",560,420],
-    ["03","oficinas","Entrega de certificado",560,371],
-    ["04","festas","Confraternização de Natal",560,420],
-    ["05","encontros","Encontro do Instituto Rosas",560,315],
-    ["06","oficinas","Oficina de maquiagem",420,560],
-    ["07","acoes","Atividade física em grupo",420,560],
-    ["08","encontros","Encontro à noite",560,420],
-    ["09","acoes","Ação com a faixa do Instituto Rosas",420,560],
-    ["10","festas","Confraternização de Natal",420,560],
-    ["11","encontros","Encontro do Instituto Rosas",560,420],
-    ["12","oficinas","Turma reunida",560,358],
-    ["13","acoes","Encontro com as Rosas",560,420],
-    ["14","encontros","Momento de fala em encontro",560,374],
-    ["15","acoes","Atividade física em grupo",420,560],
-    ["16","festas","Dia de entregas",350,560],
-    ["17","oficinas","Oficina de maquiagem",420,560],
-    ["18","encontros","Encontro do Instituto Rosas",560,420],
-    ["19","acoes","Ação com a faixa do Instituto Rosas",420,560],
-    ["20","encontros","Palestra",421,560],
-    ["21","oficinas","Turma reunida",560,420],
-    ["22","acoes","Atividade física em grupo",420,560],
-    ["23","encontros","Encontro do Instituto Rosas",560,420],
-    ["24","festas","Dia de entregas",420,560],
-    ["25","acoes","Encontro com as Rosas",420,560],
-    ["26","encontros","Momento de fala em encontro",560,376],
-    ["27","oficinas","Turma reunida",560,340],
-    ["28","acoes","Atividade física em grupo",420,560],
-    ["29","encontros","Encontro à noite",560,374],
-    ["30","festas","Dia de entregas",420,560],
-    ["31","acoes","Ação com a faixa do Instituto Rosas",420,560],
-    ["32","encontros","Palestra",421,560],
-    ["33","oficinas","Turma reunida",560,420],
-    ["34","acoes","Aulão ao ar livre",560,259],
-    ["35","encontros","Encontro do Instituto Rosas",560,374],
-    ["36","acoes","Atividade física em grupo",420,560],
-    ["37","encontros","Encontro do Instituto Rosas",315,560],
-    ["38","acoes","Ação com a faixa do Instituto Rosas",420,560],
-    ["39","encontros","Encontro do Instituto Rosas",560,420],
-    ["40","acoes","Atividade física em grupo",560,252],
-    ["41","encontros","Encontro do Instituto Rosas",560,420],
-    ["42","acoes","Atividade física em grupo",420,560],
-    ["43","encontros","Encontro do Instituto Rosas",420,560],
-    ["44","acoes","Encontro com as Rosas",420,560],
-    ["45","encontros","Momento de fala em encontro",560,369],
-    ["46","acoes","Atividade física em grupo",560,252],
-    ["47","encontros","Encontro do Instituto Rosas",560,420],
-    ["48","acoes","Atividade física em grupo",252,560],
-    ["49","encontros","Palestra",421,560],
-    ["50","acoes","Atividade em grupo",560,252],
-    ["51","encontros","Encontro do Instituto Rosas",315,560],
-    ["52","acoes","Rosas reunidas",455,560],
-    ["53","encontros","Encontro do Instituto Rosas",560,420],
-    ["54","encontros","Encontro do Instituto Rosas",420,560],
-    ["55","encontros","Encontro do Instituto Rosas",420,560],
-    ["56","encontros","Encontro à noite",560,203],
-    ["57","encontros","Palestra",560,315]]
-  ).map(([n, cat, cap, w, h]) => ({ id: `rosas-${n}`, cat, cap, w, h }));
+  // a lista das fotos fica em assets/js/acervo.js (o painel /admin usa a mesma)
+  const photos = ((window.ROSAS_ACERVO && window.ROSAS_ACERVO.fotos) || [])
+    .map(([n, cat, cap, w, h]) => ({ id: `rosas-${n}`, cat, cap, w, h, thumb: `assets/img/thumbs/rosas-${n}.webp`, full: `assets/img/galeria/rosas-${n}.webp` }));
+
 
   const grid = $("#gallery-grid"), more = $("#gallery-more");
   if (grid) {
@@ -336,8 +292,9 @@
     const render = () => {
       current = photos.filter(p => filter === "all" || p.cat === filter);
       grid.innerHTML = current.slice(0, shown).map((p, i) =>
-        `<button class="gallery__item" data-i="${i}" data-caption="${p.cap}" style="animation-delay:${(i % STEP) * 0.04}s" aria-label="Ampliar: ${p.cap}">
-          <img src="assets/img/thumbs/${p.id}.webp" alt="${p.cap}" loading="lazy" width="${p.w}" height="${p.h}">
+        `<button class="gallery__item" data-i="${i}" style="animation-delay:${(i % STEP) * 0.04}s" aria-label="Ampliar: ${esc(p.cap)}">
+          <span class="gallery__foto"><img src="${esc(p.thumb)}" alt="" loading="lazy" width="${p.w}" height="${p.h}"></span>
+          <span class="gallery__cap">${esc(p.cap)}</span>
         </button>`).join("");
       more.hidden = shown >= current.length;
     };
@@ -348,6 +305,15 @@
     }));
     more.addEventListener("click", () => { shown += STEP; render(); });
     render();
+    // fotos novas do admin entram no começo da galeria; as que o admin tirou do site saem
+    Promise.all([extras, tirados]).then(([itens, fora]) => {
+      const novas = itens.filter(i => i.tipo === "foto" && i.thumb && i.src && i.w > 0 && i.h > 0)
+        .map(i => ({ cat: i.cat, cap: i.cap || "Instituto Rosas", w: i.w, h: i.h, thumb: i.thumb, full: i.src }));
+      const antes = photos.length;
+      for (let k = photos.length - 1; k >= 0; k--) if (fora.has(photos[k].id)) photos.splice(k, 1);
+      if (novas.length) photos.unshift(...novas);
+      if (novas.length || photos.length !== antes) render();
+    });
 
     /* ---------- Foto ampliada ---------- */
     const lb = $("#lightbox"), lbImg = $("img", lb), lbCap = $("figcaption", lb);
@@ -355,7 +321,7 @@
     const show = i => {
       idx = (i + current.length) % current.length;
       const p = current[idx];
-      lbImg.src = `assets/img/galeria/${p.id}.webp`;
+      lbImg.src = p.full;
       lbImg.alt = p.cap;
       lbCap.textContent = `${p.cap} · ${idx + 1}/${current.length}`;
     };
@@ -377,9 +343,31 @@
     lb.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); });
   }
 
-  /* ---------- Vídeos: só um tocando por vez ---------- */
-  const vids = $$("video");
-  vids.forEach(v => v.addEventListener("play", () => vids.forEach(o => o !== v && o.pause())));
+  /* ---------- Vídeos: os enviados pelo admin entram logo após o primeiro ---------- */
+  const vgrid = $(".videos__grid");
+  if (vgrid) Promise.all([extras, tirados]).then(([itens, fora]) => {
+    // vídeos originais que o admin tirou do site
+    $$("video[data-id]", vgrid).forEach(v => fora.has(v.dataset.id) && v.closest("figure").remove());
+    const secao = vgrid.closest("section");
+    const novos = itens.filter(i => i.tipo === "video" && i.src && i.poster && i.w > 0 && i.h > 0);
+    if (secao) secao.hidden = !novos.length && !vgrid.children.length;
+    if (!novos.length) return;
+    const frag = document.createDocumentFragment();
+    novos.forEach(v => {
+      const fig = document.createElement("figure");
+      fig.className = "video" + (v.w > v.h ? " video--deitado" : "");
+      fig.innerHTML = `<video controls preload="none" playsinline poster="${esc(v.poster)}" width="${v.w}" height="${v.h}" src="${esc(v.src)}"></video>
+        <figcaption>${esc(v.cap || "Instituto Rosas")}</figcaption>`;
+      frag.appendChild(fig);
+    });
+    const primeiro = $(".video--wide", vgrid);
+    primeiro ? primeiro.after(frag) : vgrid.prepend(frag);
+  });
+
+  /* ---------- Vídeos: só um tocando por vez (vale também para os novos) ---------- */
+  document.addEventListener("play", e => {
+    if (e.target.tagName === "VIDEO") $$("video").forEach(o => o !== e.target && o.pause());
+  }, true);
 
   /* ---------- Copiar ---------- */
   const toast = $("#toast");

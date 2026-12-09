@@ -493,25 +493,25 @@ button, input, select, textarea { font: inherit; }
 .filter.is-active { background: var(--vinho); border-color: var(--vinho); color: #fff; }
 .gallery__grid { columns: 4 240px; column-gap: 14px; }
 .gallery__item {
-  display: block; width: 100%; padding: 0; margin: 0 0 14px; border: 0; cursor: zoom-in;
-  break-inside: avoid; border-radius: 16px; overflow: hidden; background: var(--blush-claro);
-  position: relative; animation: pop .5s both;
+  display: block; width: 100%; padding: 0; margin: 0 0 18px; border: 0; cursor: zoom-in; background: none;
+  break-inside: avoid; text-align: left; color: inherit; font: inherit; animation: pop .5s both;
 }
-.gallery__item img { width: 100%; height: auto; transition: transform .5s ease; }
-.gallery__item::after {
-  content: attr(data-caption); position: absolute; inset: auto 0 0; padding: 26px 14px 12px; text-align: left;
-  font: 500 .95rem/1.25 var(--f-texto); color: #fff; opacity: 0; transition: opacity .3s;
-  background: linear-gradient(transparent, rgba(42,18,64,.85));
+.gallery__foto { display: block; border-radius: 16px; overflow: hidden; background: var(--blush-claro); }
+.gallery__item img { display: block; width: 100%; height: auto; transition: transform .5s ease; }
+.gallery__cap {
+  display: block; padding: 8px 4px 0; font: 500 .92rem/1.3 var(--f-texto); color: var(--texto);
+  overflow-wrap: anywhere;
 }
 .gallery__item:hover img { transform: scale(1.04); }
-.gallery__item:hover::after, .gallery__item:focus-visible::after { opacity: 1; }
+.gallery__item:hover .gallery__cap, .gallery__item:focus-visible .gallery__cap { color: var(--vinho); }
 @keyframes pop { from { opacity: 0; transform: translateY(14px); } }
 .gallery__more { text-align: center; margin-top: 18px; }
-@media (max-width: 560px) { .gallery__grid { columns: 2; column-gap: 10px; } .gallery__item { margin-bottom: 10px; border-radius: 12px; } }
+@media (max-width: 560px) { .gallery__grid { columns: 2; column-gap: 10px; } .gallery__item { margin-bottom: 14px; } .gallery__foto { border-radius: 12px; } .gallery__cap { font-size: .8rem; padding: 6px 2px 0; } }
 
 /* Vídeos */
 .videos { background: radial-gradient(circle at 90% 0, rgba(227,77,156,.3), transparent 40%), var(--noite); }
-.videos__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
+.videos__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; grid-auto-flow: row dense; }
+.video--deitado { grid-column: span 2; } /* vídeos deitados enviados pelo admin ocupam 2 colunas */
 .video { margin: 0; }
 .video--wide { grid-column: 1 / -1; max-width: 880px; width: 100%; justify-self: center; }
 .video video { width: 100%; height: auto; border-radius: 20px; background: #000; display: block; box-shadow: 0 24px 50px -24px rgba(0,0,0,.8); }

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área das Rosas | Instituto Rosas</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#99286d">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icon-32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&family=Saira+Condensed:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="../" class="marca" aria-label="Ver o site do Instituto Rosas">
+      <img src="../assets/img/coracao.png" alt="" width="591" height="520">
+      <span><strong>Área das Rosas</strong><small>Fotos e vídeos do site</small></span>
+    </a>
+    <button class="sair" id="sair" hidden>Sair</button>
+  </header>
+
+  <main>
+    <!-- Entrar -->
+    <section class="cartao entrar" id="entrar">
+      <h1>Olá, Rosas!</h1>
+      <p>Digite a senha da área de administração para adicionar fotos e vídeos ao site.</p>
+      <form id="form-entrar" autocomplete="on">
+        <label for="senha">Senha</label>
+        <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+        <button class="btn" type="submit">Entrar</button>
+        <p class="msg" id="msg-entrar" role="alert"></p>
+      </form>
+    </section>
+
+    <div id="painel" hidden>
+      <!-- Fotos -->
+      <section class="cartao" aria-labelledby="t-fotos">
+        <h2 id="t-fotos">Adicionar fotos</h2>
+        <p class="ajuda">Pode escolher várias de uma vez. O sistema ajeita o tamanho sozinho, sem cortar a foto.</p>
+        <form id="form-fotos">
+          <label class="arquivo">
+            <input type="file" id="fotos" accept="image/jpeg,image/png,image/webp,image/heic,image/*" multiple required>
+            <span>📷 Escolher fotos</span>
+          </label>
+          <p class="escolhidos" id="fotos-escolhidas">Nenhuma foto escolhida</p>
+          <label for="foto-cat">Em qual grupo da galeria?</label>
+          <select id="foto-cat">
+            <option value="encontros">Encontros</option>
+            <option value="oficinas">Oficinas</option>
+            <option value="acoes">Ações</option>
+            <option value="festas">Natal e entregas</option>
+          </select>
+          <label for="foto-cap">Legenda <small>(opcional, vale para todas as fotos escolhidas)</small></label>
+          <input id="foto-cap" maxlength="90" placeholder="Ex.: Encontro de dezembro">
+          <button class="btn" type="submit" id="enviar-fotos">Enviar fotos</button>
+        </form>
+        <ul class="fila" id="fila-fotos" aria-live="polite"></ul>
+      </section>
+
+      <!-- Vídeo -->
+      <section class="cartao" aria-labelledby="t-video">
+        <h2 id="t-video">Adicionar vídeo</h2>
+        <p class="ajuda">Um vídeo por vez, de até <strong>60 MB</strong> (cerca de 1 a 2 minutos gravados no celular). A capa é criada sozinha.</p>
+        <form id="form-video">
+          <label class="arquivo">
+            <input type="file" id="video" accept="video/mp4,video/quicktime,video/webm,video/*" required>
+            <span>🎬 Escolher vídeo</span>
+          </label>
+          <p class="escolhidos" id="video-escolhido">Nenhum vídeo escolhido</p>
+          <label for="video-cap">Legenda <small>(opcional)</small></label>
+          <input id="video-cap" maxlength="90" placeholder="Ex.: Aulão de dança">
+          <button class="btn" type="submit" id="enviar-video">Enviar vídeo</button>
+        </form>
+        <ul class="fila" id="fila-video" aria-live="polite"></ul>
+      </section>
+
+      <p class="aviso">Dica: na legenda, descreva o momento (ex.: “Encontro de dezembro”). Evite colocar o nome de pessoas sem a autorização delas.</p>
+
+      <!-- O que já foi adicionado -->
+      <section class="cartao" aria-labelledby="t-lista">
+        <div class="lista__topo">
+          <h2 id="t-lista">Adicionados por vocês</h2>
+          <span class="contador" id="contador"></span>
+        </div>
+        <p class="ajuda">Aparecem no site em até 1 minuto. “Apagar” tira do site e apaga o arquivo.</p>
+        <ul class="lista" id="lista"></ul>
+        <p class="vazio" id="vazio" hidden>Ainda não há nada adicionado por aqui.</p>
+      </section>
+
+      <!-- 4. Fotos e vídeos que vieram com o site -->
+      <section class="cartao" aria-labelledby="t-orig">
+        <div class="lista__topo">
+          <h2 id="t-orig">Que já estavam no site</h2>
+          <span class="contador" id="contador-orig"></span>
+        </div>
+        <p class="ajuda">“Tirar do site” esconde a foto ou o vídeo. Nada se perde: se mudar de ideia, toque em “Voltar pro site”.</p>
+        <div class="abas" role="group" aria-label="Mostrar">
+          <button type="button" class="aba is-on" data-aba="fotos" aria-pressed="true">Fotos</button>
+          <button type="button" class="aba" data-aba="videos" aria-pressed="false">Vídeos</button>
+          <button type="button" class="aba" data-aba="fora" aria-pressed="false">Tirados do site</button>
+        </div>
+        <ul class="lista lista--orig" id="originais"></ul>
+        <p class="vazio" id="vazio-orig" hidden>Nada por aqui.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/js/acervo.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

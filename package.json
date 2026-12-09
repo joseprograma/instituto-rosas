@@ -1,0 +1,9 @@
+{
+  "name": "instituto-rosas",
+  "private": true,
+  "type": "module",
+  "description": "Site do Instituto Rosas com área de administração de fotos e vídeos",
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
+}
