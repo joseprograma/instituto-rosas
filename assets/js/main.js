@@ -52,8 +52,11 @@
     const foot = dock && getComputedStyle(dock).display !== "none" ? dock.offsetHeight : 0;
     const room = innerHeight - head - foot;
     const r = donate.getBoundingClientRect();
+    // desconta o deslize da animação de entrada, para mirar na posição final do cartão
+    const t = getComputedStyle(donate).transform;
+    const shift = t && t !== "none" ? new DOMMatrixReadOnly(t).m42 : 0;
     const gap = r.height < room ? (room - r.height) / 2 : 12;
-    return Math.max(0, r.top + scrollY - head - gap);
+    return Math.max(0, r.top - shift + scrollY - head - gap);
   };
   let stopFollow = () => {};
   const goDonate = smooth => {
@@ -99,7 +102,7 @@
     toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
     $$("a", nav).forEach(a => a.addEventListener("click", () => setMenu(false)));
     addEventListener("keydown", e => e.key === "Escape" && setMenu(false));
-    addEventListener("resize", () => innerWidth > 1040 && toggle.getAttribute("aria-expanded") === "true" && setMenu(false));
+    addEventListener("resize", () => innerWidth > 1120 && toggle.getAttribute("aria-expanded") === "true" && setMenu(false));
   }
 
   /* ---------- Animação de entrada ("florescer") ---------- */
@@ -382,7 +385,7 @@
   const toast = $("#toast");
   const say = msg => { toast.textContent = msg; toast.classList.add("is-on"); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove("is-on"), 2200); };
   $$("[data-copy]").forEach(b => b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); say("Número copiado!"); }
+    try { await navigator.clipboard.writeText(b.dataset.copy); say(b.dataset.copyMsg || "Copiado!"); }
     catch {
       // plano B para navegadores que bloqueiam a área de transferência
       const t = document.createElement("textarea");
@@ -390,7 +393,7 @@
       document.body.appendChild(t); t.select();
       let ok = false; try { ok = document.execCommand("copy"); } catch {}
       t.remove();
-      say(ok ? "Número copiado!" : "Número: " + b.dataset.copy);
+      say(ok ? (b.dataset.copyMsg || "Copiado!") : b.dataset.copy);
     }
   }));
 
