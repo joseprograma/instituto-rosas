@@ -4,7 +4,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const WHATS = "5598982021697"; // (98) 98202-1697 — número da apresentação da marca
+  const WHATS = "5511989057788"; // (11) 98905-7788 — WhatsApp oficial (trocado em 09/12/2026)
 
   // Fotos e vídeos enviados pela Área das Rosas (/admin). Se não houver ou der erro, o site segue normal.
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

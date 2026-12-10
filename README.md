@@ -9,7 +9,7 @@ Site institucional do **Instituto Rosas** — “Sozinhas somos pétalas, unidas
 
 ## Onde mudar
 
-- **WhatsApp:** `assets/js/main.js` (constante `WHATS`) e os textos “(98) 98202-1697” no `index.html`.
+- **WhatsApp:** `assets/js/main.js` (constante `WHATS`) e os textos “(11) 98905-7788” no `index.html`.
 - **Galeria:** lista `photos` no `assets/js/main.js` (fotos em `assets/img/galeria` e `assets/img/thumbs`).
 - **Fotos que trocam na flor do topo:** atributo `data-fotos` de cada pétala no `index.html` (as fotos vêm de `assets/img/thumbs` e aparecem inteiras).
 - **Endereço do site:** https://www.institutorosasma.com.br (domínio no Registro.br, titular = CNPJ do Instituto; DNS na Vercel). O endereço antigo instituto-rosas.vercel.app continua funcionando.
