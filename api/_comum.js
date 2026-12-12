@@ -76,3 +76,25 @@ export function regrasDeEnvio(pathname, clientPayload) {
     ? { allowedContentTypes: ["video/mp4", "video/quicktime", "video/webm"], maximumSizeInBytes: LIMITE_VIDEO_MB * 1024 * 1024, addRandomSuffix: true }
     : { allowedContentTypes: ["image/webp", "image/jpeg"], maximumSizeInBytes: 8 * 1024 * 1024, addRandomSuffix: true };
 }
+
+// Trava contra quem tenta adivinhar a senha: depois de 8 erros seguidos do mesmo endereço,
+// aquele endereço fica bloqueado por 15 minutos (quem acerta a senha não é afetado).
+const FALHAS = new Map();
+const JANELA_MS = 15 * 60 * 1000, MAX_FALHAS = 8;
+export const ipDe = request =>
+  request.headers.get("x-real-ip") || (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "?";
+export function bloqueado(ip) {
+  const f = FALHAS.get(ip);
+  if (!f) return false;
+  if (Date.now() > f.ate) { FALHAS.delete(ip); return false; }
+  return f.n >= MAX_FALHAS;
+}
+export function registrarFalha(ip) {
+  const agora = Date.now();
+  let f = FALHAS.get(ip);
+  if (!f || agora > f.ate) f = { n: 0, ate: agora + JANELA_MS };
+  f.n++; FALHAS.set(ip, f);
+  if (FALHAS.size > 5000) FALHAS.clear();
+}
+export const limparFalhas = ip => FALHAS.delete(ip);
+export const MSG_BLOQUEIO = "Muitas tentativas com senha errada. Espere 15 minutos e tente de novo.";

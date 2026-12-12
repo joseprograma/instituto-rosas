@@ -2,7 +2,7 @@
 import { del } from "@vercel/blob";
 import { randomUUID } from "node:crypto";
 import {
-  adminConfigurado, senhaOk, esperar, lerLista, gravarLista, urlDoSite, texto, numero, json, CATEGORIAS
+  adminConfigurado, senhaOk, esperar, ipDe, bloqueado, registrarFalha, limparFalhas, MSG_BLOQUEIO, lerLista, gravarLista, urlDoSite, texto, numero, json, CATEGORIAS
 } from "./_comum.js";
 
 // Grava com controle de versão: se duas pessoas salvarem ao mesmo tempo, tenta de novo sem perder nada.
@@ -36,7 +36,10 @@ export async function POST(request) {
   if (!adminConfigurado()) return json({ erro: "A área de administração ainda não foi configurada." }, 503);
   let dados;
   try { dados = await request.json(); } catch { return json({ erro: "Pedido inválido." }, 400); }
-  if (!senhaOk(dados.senha)) { await esperar(1500); return json({ erro: "Senha incorreta." }, 401); }
+  const ip = ipDe(request);
+  if (bloqueado(ip)) return json({ erro: MSG_BLOQUEIO }, 429);
+  if (!senhaOk(dados.senha)) { registrarFalha(ip); await esperar(1500); return json({ erro: "Senha incorreta." }, 401); }
+  limparFalhas(ip);
 
   try {
     if (dados.acao === "entrar" || dados.acao === "listar") {
