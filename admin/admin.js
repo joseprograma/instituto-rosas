@@ -49,13 +49,31 @@ async function entrar(s) {
 }
 $("#form-entrar").addEventListener("submit", async e => {
   e.preventDefault();
-  const b = e.submitter || $("#form-entrar button"); b.disabled = true; $("#msg-entrar").textContent = "";
+  const b = $("#btn-entrar"), txt = b.querySelector(".btn__texto");
+  b.disabled = true; txt.textContent = "Entrando…"; $("#msg-entrar").textContent = "";
   try { await entrar($("#senha").value); }
   catch (err) {
     senha = "";
-    $("#msg-entrar").textContent = err.status === 401 ? "Senha incorreta." : err.status === 503 ? "A área de administração ainda não foi ativada." : err.message;
-  } finally { b.disabled = false; }
+    $("#msg-entrar").textContent = err.status === 401 ? "Senha incorreta. Confira letras maiúsculas e minúsculas (toque no olho para ver o que digitou)."
+      : err.status === 503 ? "A área de administração ainda não foi ativada." : err.message;
+    $("#senha").focus(); $("#senha").select();
+  } finally { b.disabled = false; txt.textContent = "Entrar"; }
 });
+
+/* olho: mostrar / esconder a senha */
+$("#ver-senha").addEventListener("click", () => {
+  const campo = $("#senha"), b = $("#ver-senha"), mostrar = campo.type === "password";
+  campo.type = mostrar ? "text" : "password";
+  b.setAttribute("aria-pressed", String(mostrar));
+  b.setAttribute("aria-label", mostrar ? "Esconder senha" : "Mostrar senha");
+  b.title = mostrar ? "Esconder senha" : "Mostrar senha";
+  campo.focus();
+});
+/* aviso de Caps Lock ligado */
+["keydown", "keyup"].forEach(t => $("#senha").addEventListener(t, e => {
+  if (e.getModifierState) $("#caps").hidden = !e.getModifierState("CapsLock");
+}));
+$("#senha").addEventListener("blur", () => ($("#caps").hidden = true));
 $("#sair").addEventListener("click", () => { sessionStorage.removeItem("rosas-admin"); senha = ""; location.reload(); });
 if (senha) entrar(senha).catch(() => { senha = ""; sessionStorage.removeItem("rosas-admin"); });
 

@@ -110,3 +110,18 @@ input:focus, select:focus { outline: none; border-color: var(--vinho); box-shado
 .lista--orig .info { padding: 6px 8px 8px; }
 .lista--orig .cap { font-size: .8rem; }
 .lista--orig button { font-size: .8rem; padding: 6px 6px; }
+
+/* campo de senha com olho e aviso de Caps Lock */
+.campo-senha { position: relative; }
+.campo-senha input { padding-right: 56px; }
+.olho {
+  position: absolute; top: 50%; right: 4px; transform: translateY(-50%); width: 46px; height: 46px;
+  display: grid; place-items: center; border: 0; border-radius: 12px; background: transparent; color: var(--violeta); cursor: pointer;
+}
+.olho:hover { background: var(--blush-claro); color: var(--vinho); }
+.olho:focus-visible { outline: 3px solid var(--vinho); outline-offset: -3px; }
+.olho svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.olho .olho__fechado, .olho[aria-pressed="true"] .olho__aberto { display: none; }
+.olho[aria-pressed="true"] .olho__fechado { display: block; }
+.caps { margin: 0; padding: 6px 12px; border-radius: 10px; background: #fff4d6; color: #7a5200; font-size: .88rem; font-weight: 600; }
+.caps[hidden] { display: none; }
