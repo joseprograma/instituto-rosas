@@ -1,6 +1,6 @@
 // Funções usadas pelas rotas /api (arquivos que começam com "_" não viram rota na Vercel).
 import { createHash, timingSafeEqual } from "node:crypto";
-import { get, put } from "@vercel/blob";
+import { get, put, head, BlobNotFoundError } from "@vercel/blob";
 
 export const LISTA = "midia/lista.json";
 export const CATEGORIAS = ["encontros", "oficinas", "acoes", "festas"];
@@ -31,12 +31,17 @@ export const esperar = ms => new Promise(r => setTimeout(r, ms));
 
 // Lê a lista sempre da origem (sem cache), para nunca salvar por cima de uma versão antiga.
 export async function lerLista({ fresca = true } = {}) {
+  // A gravação condicional precisa da ETag da API, não da resposta de leitura.
+  let meta;
+  try { meta = await head(LISTA); }
+  catch (err) { if (!(err instanceof BlobNotFoundError)) throw err; }
+  if (!meta) return { itens: [], etag: null };
   const r = await get(LISTA, { access: "public", useCache: !fresca });
   if (!r || r.statusCode !== 200) return { itens: [], etag: null };
   const texto = await new Response(r.stream).text();
   let itens = [];
   try { itens = JSON.parse(texto); } catch { itens = []; }
-  return { itens: Array.isArray(itens) ? itens : [], etag: r.blob.etag };
+  return { itens: Array.isArray(itens) ? itens : [], etag: meta.etag };
 }
 
 export async function gravarLista(itens, etag) {
